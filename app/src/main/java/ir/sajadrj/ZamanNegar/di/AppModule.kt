@@ -1,14 +1,19 @@
 package ir.sajadrj.ZamanNegar.di
 
+import android.content.Context
+import androidx.room.Room
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.Auth
 import io.github.jan.supabase.createSupabaseClient
 import io.github.jan.supabase.postgrest.Postgrest
 import ir.sajadrj.ZamanNegar.BuildConfig
+import ir.sajadrj.ZamanNegar.data.local.LandmarkDao
+import ir.sajadrj.ZamanNegar.data.local.ZamanNegarDatabase
 import ir.sajadrj.ZamanNegar.data.remote.WikipediaApi
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -58,4 +63,19 @@ object AppModule {
             .build()
             .create(WikipediaApi::class.java)
     }
+
+    @Provides
+    @Singleton
+    fun provideDatabase(@ApplicationContext context: Context): ZamanNegarDatabase {
+        return Room.databaseBuilder(
+            context,
+            ZamanNegarDatabase::class.java,
+            "zaman_negar_db"
+        )
+        .fallbackToDestructiveMigration()
+        .build()
+    }
+
+    @Provides
+    fun provideLandmarkDao(db: ZamanNegarDatabase): LandmarkDao = db.landmarkDao()
 }

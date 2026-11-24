@@ -14,5 +14,15 @@ data class SavedLandmarkDto(
     val lng: Double,
     @SerialName("image_url") val imageUrl: String? = null,
     val language: String = "fa",
-    @SerialName("is_visited") val isVisited: Boolean = false
+    @SerialName("is_visited") val isVisited: Boolean = false,
+    @SerialName("user_notes") val userNotes: String? = null
+)
+
+
+@Serializable
+data class UserStatsDto(
+    @SerialName("user_id") val userId: String,
+    @SerialName("total_discovered") val totalDiscovered: Int,
+    @SerialName("total_visited") val totalVisited: Int,
+    @SerialName("explorer_rank") val explorerRank: String
 )

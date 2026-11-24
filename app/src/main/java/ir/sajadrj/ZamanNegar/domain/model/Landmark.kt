@@ -8,5 +8,8 @@ data class Landmark(
     val lng: Double,
     val imageUrl: String?,
     val isSaved: Boolean = false,
-    val isVisited: Boolean = false
+    val isVisited: Boolean = false,
+    val userNotes: String? = null,
+    val era: String = "نامشخص",
+    val category: String = "عمومی"
 )

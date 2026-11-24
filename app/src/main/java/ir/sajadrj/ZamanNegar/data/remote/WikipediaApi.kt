@@ -12,7 +12,7 @@ interface WikipediaApi {
         @Query("generator") generator: String = "geosearch",
         @Query("ggscoord") coords: String,
         @Query("ggsradius") radius: Int = 10000,
-        @Query("ggslimit") limit: Int = 35,
+        @Query("ggslimit") limit: Int = 50,
         @Query("prop") prop: String = "coordinates|pageimages|extracts",
         @Query("pithumbsize") thumbSize: Int = 500,
         @Query("exintro") exIntro: Int = 1,
