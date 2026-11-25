@@ -44,7 +44,8 @@ data class WikiPageDto(
 @Serializable
 data class WikiCoordinate(
     val lat: Double,
-    val lon: Double
+    val lon: Double,
+    val primary: String? = null
 )
 
 @Serializable

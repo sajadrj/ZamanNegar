@@ -32,13 +32,12 @@ class LandmarkRepository @Inject constructor(
         return try {
             val currentUser = supabase.auth.currentUserOrNull()
             if (currentUser != null) {
-                currentUser.id
-            } else {
-                supabase.auth.signInAnonymously()
-                supabase.auth.currentUserOrNull()?.id
+                return currentUser.id
             }
+            supabase.auth.signInAnonymously()
+            supabase.auth.currentUserOrNull()?.id
         } catch (e: Exception) {
-            null
+            supabase.auth.currentUserOrNull()?.id
         }
     }
 
@@ -90,7 +89,7 @@ class LandmarkRepository @Inject constructor(
             val localSavedMap = dao.getSavedLandmarksFlow().first().associateBy { it.wikiPageId }
 
             val landmarks = response.query?.pages?.values?.mapNotNull { page ->
-                val coord = page.coordinates.firstOrNull() ?: return@mapNotNull null
+                val coord = page.coordinates.firstOrNull { it.primary != null } ?: page.coordinates.firstOrNull() ?: return@mapNotNull null
                 val savedItem = localSavedMap[page.pageId]
                 Landmark(
                     wikiPageId = page.pageId,
@@ -185,7 +184,8 @@ class LandmarkRepository @Inject constructor(
     }
 
     fun getCurrentUserEmail(): String? {
-        return supabase.auth.currentUserOrNull()?.email
+        val user = supabase.auth.currentUserOrNull()
+        return if (user != null && !user.email.isNullOrBlank()) user.email else null
     }
 
     fun isUserLoggedInWithEmail(): Boolean {
